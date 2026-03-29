@@ -1,0 +1,33 @@
+module binario(
+	input a,b,c,d,e,
+	output led0,led1,led2,led3,led4,led5,led6);
+	
+	wire nota,notb,notc,notd,note;
+	not not_out1(nota,a);
+	not not_out2(notb,b);
+	not not_out3(notc,c);
+	not not_out4(notd,d);
+	not not_out5(note,e);
+	
+	//led0
+	wire a1,a2,a3,a4;
+	or or_out1(a1,d,c);
+	and and_out1(a2,a1,b);
+	and and_out2(a3,a2,nota);
+	
+	and and_out3(a4,a,notb,notc);
+	or or_out2(led0,a3,a4);
+	
+	//led1
+	wire b1,b2,b3,b4,b5,b6;
+	and and_out4(b1,d,note)
+	and and_out5(b2,c,e);
+	or or_out3(b3,b1,b2);
+	and and_out6(b4,b3,b);
+	and and_out7(b5,b4,nota);
+	
+	and and_out8(b6,a,notb,notc);
+	or or_out4(led1,b5,b6);
+	
+	//led2
+	

@@ -1,0 +1,36 @@
+module hexa1(
+	//entradas
+	input wire a,b,c,d,e,
+	//saidas
+	output wire s0,s1,s2,s3,s4,s5,s6
+);
+	wire nota,notb,notc,notd,note;
+	not not1(nota,a);
+	not not2(notb,b);
+	not not3(notc,c);
+	not not4(notd,d);
+	not not5(note,e);
+	
+	//segmento0
+	wire a1,a2,a3,a4,a5;
+	and and_ou1(a1,notc,d,e);
+	and and_out2(a2,c,notd,note);
+	or or_out1(a3,a1,a2,a);
+	and and_out3(a4,a3,b);
+	
+	and and_out4(a5,a,c);
+	or or_out2(s0,a4,a5);
+	
+	//segmento1
+	wire b1,b2,b3,b4,b5,b6;
+	and and_out5(b1,notc,d,note);
+	and and_out6(b2,c,notd,e);
+	or or_out3(b3,b1,b2,a);
+	and and_out7(b4,b3,b);
+	
+	or or_out4(b5,d,c);
+	and and_out8(b6,b5,a);
+	or or_out5(s1,b4,b6);
+	
+	//segmento2
+	wire c1;
